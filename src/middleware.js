@@ -8,12 +8,22 @@ import {
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // Allow admin login page
+  // 1. Redirect uppercase URLs to lowercase URLs
+  const lowercasePath = pathname.toLowerCase();
+
+  if (pathname !== lowercasePath) {
+    const url = request.nextUrl.clone();
+    url.pathname = lowercasePath;
+
+    return NextResponse.redirect(url, 308);
+  }
+
+  // 2. Allow admin login page
   if (pathname === "/admin/login") {
     return NextResponse.next();
   }
 
-  // Protect all other admin pages
+  // 3. Protect all other admin pages
   if (pathname.startsWith("/admin")) {
     const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
 
@@ -26,9 +36,12 @@ export async function middleware(request) {
     }
   }
 
+  // 4. Allow other requests
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
+  ],
 };
