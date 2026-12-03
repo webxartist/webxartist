@@ -302,6 +302,7 @@ export default function RootLayout({ children }) {
       <body className="bg-white text-black">
         <Navbar />
         <SpeedInsights />
+        <Analytics />
 
         {children}
         <Analytics />
