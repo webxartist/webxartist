@@ -18,35 +18,36 @@ export default function sitemap() {
       changeFrequency: "daily",
       priority: 1,
     },
-
     {
       url: `${baseUrl}/about`,
       lastModified: today,
       changeFrequency: "daily",
       priority: 0.8,
     },
-
+    {
+      url: `${baseUrl}/zahid-khan`,
+      lastModified: today,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}/services`,
       lastModified: today,
       changeFrequency: "daily",
       priority: 0.9,
     },
-
     {
       url: `${baseUrl}/pricing`,
       lastModified: today,
       changeFrequency: "daily",
       priority: 0.8,
     },
-
     {
       url: `${baseUrl}/whyus`,
       lastModified: today,
       changeFrequency: "daily",
       priority: 0.7,
     },
-
     {
       url: `${baseUrl}/contactus`,
       lastModified: today,
