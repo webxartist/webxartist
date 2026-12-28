@@ -294,12 +294,12 @@ export default function RootLayout({ children }) {
 
             gtag('js', new Date());
 
-            gtag('config', 'G-29NBKJ07ZZ');
+            gtag('config', 'G-29NBKJ07ZZ');           gtag('config', 'AW-17837123576');           window.gtag = gtag;           document.addEventListener('click', function (e) {             var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="whatsapp.com"]');             if (a) { gtag('event', 'conversion', { 'send_to': 'AW-17837123576/74S0CJGp_uwbEPjPs7lC' }); }           });
           `}
         </Script>
-      </head>
+      <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5X49X2WC');` }} /> </head>
 
-      <body className="bg-white text-black">
+      <body className="bg-white text-black"> <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5X49X2WC" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}></iframe></noscript>
         <Navbar />
         <SpeedInsights />
 
