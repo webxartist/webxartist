@@ -1,8 +1,8 @@
-import Link from "next/link";
+import Image from "next/image"; import Link from "next/link";
 
 const SITE = "https://www.webxartist.com";
 const PAGE_URL = SITE + "/zahid-khan";
-const INSTAGRAM = "https://www.instagram.com/zahidkhan.x08/";
+const PHOTO = SITE + "/zahid-khan.jpg"; const INSTAGRAM = "https://www.instagram.com/zahidkhan.x08/";
 
 export const metadata = {
   title: "Zahid Khan (Khan Zahid) | Founder of WebXArtist Institute & Agency",
@@ -20,10 +20,10 @@ export const metadata = {
       "Founder of WebXArtist Institute & Agency, digital creator, Mumbai University graduate, born in Mumbai.",
     url: PAGE_URL,
     siteName: "WebXArtist",
-    type: "profile",
+    type: "profile", images: [{ url: PHOTO, width: 1122, height: 1402, alt: "Zahid Khan (Khan Zahid), founder of WebXArtist" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image", images: [PHOTO],
     title: "Zahid Khan (Khan Zahid) | Founder of WebXArtist",
     description: "Founder of WebXArtist Institute & Agency and digital creator from Mumbai.",
   },
@@ -62,7 +62,7 @@ const person = {
   name: "Zahid Khan",
   alternateName: "Khan Zahid",
   url: PAGE_URL,
-  jobTitle: "Founder, WebXArtist Institute & Agency",
+  image: PHOTO, jobTitle: "Founder, WebXArtist Institute & Agency",
   description:
     "Zahid Khan (Khan Zahid) is the founder of WebXArtist Institute & Agency and a digital creator, passionate about helping youngsters build a better world.",
   birthPlace: { "@type": "Place", name: "Mumbai, India" },
@@ -120,7 +120,7 @@ export default function ZahidKhanPage() {
           FOUNDER PROFILE
         </p>
         <div style={{ maxWidth: 820, marginTop: 16 }}>
-          <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
+          <Image src="/zahid-khan.jpg" alt="Zahid Khan (Khan Zahid), founder of WebXArtist Institute & Agency" width={360} height={450} priority style={{ borderRadius: 24, objectFit: "cover", maxWidth: "100%", height: "auto", marginBottom: 24 }} /> <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
             Zahid Khan
           </h1>
           <p style={{ fontSize: 20, color: "#b9bedd", margin: "0 0 16px" }}>
