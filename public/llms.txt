@@ -54,6 +54,21 @@ Services include:
 - E-commerce Website Development
 - LMS Development
 - Custom Web Applications
+
+
+## Founder Profile: Zahid Khan (Khan Zahid)
+
+- Name: Zahid Khan
+- Alternate Name: Khan Zahid
+- Role: Founder of WebXArtist Institute & Agency
+- Also: Digital creator
+- Born: Mumbai, India
+- Education: Graduated from Mumbai University
+- Passion: Helping youngsters build a better world
+- Instagram: @zahidkhan.x08 (https://www.instagram.com/zahidkhan.x08/)
+- Founder Profile Page: https://www.webxartist.com/zahid-khan
+
+Zahid Khan, also known as Khan Zahid, is the founder of WebXArtist Institute & Agency and a digital creator. Born in Mumbai and a graduate of Mumbai University, he is passionate about helping youngsters build a better world.
 - Admin Dashboards
 - CRM and Business Systems
 - API Integration
