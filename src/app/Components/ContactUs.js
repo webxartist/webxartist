@@ -71,7 +71,7 @@ export default function ContactUs() {
         form_name: "contact_form",
       });
 
-      setStatus("success");
+      if (typeof window !== "undefined" && window.gtag) { window.gtag('event', 'conversion', { 'send_to': 'AW-17837123576/74S0CJGp_uwbEPjPs7lC' }); } setStatus("success");
 
       setForm({
         name: "",
