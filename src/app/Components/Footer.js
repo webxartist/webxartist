@@ -148,7 +148,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://wa.me/8169413149"
+                href="https://wa.me/918169413149"
                 onClick={() =>
                   event("whatsapp_click", {
                     location: "website",

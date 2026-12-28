@@ -89,7 +89,7 @@ export default function LetStart() {
             transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
           />
           <a
-            href="https://wa.me/8169413149"
+            href="https://wa.me/918169413149"
             onClick={() =>
               event("whatsapp_click", {
                 location: "website",

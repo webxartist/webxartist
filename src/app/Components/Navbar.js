@@ -57,7 +57,7 @@ const socialLinks = [
   {
     icon: <FaWhatsapp />,
 
-    link: "https://wa.me/8169413149",
+    link: "https://wa.me/918169413149",
     trackingEvent: "whatsapp_click",
   },
   {
@@ -497,7 +497,7 @@ const Navbar = () => {
             {/* WhatsApp */}
 
             <motion.a
-              href="https://wa.me/8169413149"
+              href="https://wa.me/918169413149"
               onClick={() =>
                 social.trackingEvent &&
                 event(social.trackingEvent, {
