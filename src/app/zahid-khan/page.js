@@ -120,7 +120,7 @@ export default function ZahidKhanPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "64px 24px 24px" }}>
+      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "140px 24px 24px" }}>
         <p style={{ color: "#ff7a1a", letterSpacing: 2, fontWeight: 700, fontSize: 13 }}>
           FOUNDER PROFILE
         </p>
