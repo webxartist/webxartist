@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const SITE = "https://www.webxartist.com";
 const PAGE_URL = SITE + "/zahid-khan";
-const PHOTO = SITE + "/founder.jpg";
 const INSTAGRAM = "https://www.instagram.com/zahidkhan.x08/";
 
 export const metadata = {
@@ -23,13 +21,11 @@ export const metadata = {
     url: PAGE_URL,
     siteName: "WebXArtist",
     type: "profile",
-    images: [{ url: PHOTO, width: 640, height: 640, alt: "Zahid Khan (Khan Zahid), founder of WebXArtist" }],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Zahid Khan (Khan Zahid) | Founder of WebXArtist",
     description: "Founder of WebXArtist Institute & Agency and digital creator from Mumbai.",
-    images: [PHOTO],
   },
 };
 
@@ -66,7 +62,6 @@ const person = {
   name: "Zahid Khan",
   alternateName: "Khan Zahid",
   url: PAGE_URL,
-  image: PHOTO,
   jobTitle: "Founder, WebXArtist Institute & Agency",
   description:
     "Zahid Khan (Khan Zahid) is the founder of WebXArtist Institute & Agency and a digital creator, passionate about helping youngsters build a better world.",
@@ -124,39 +119,29 @@ export default function ZahidKhanPage() {
         <p style={{ color: "#ff7a1a", letterSpacing: 2, fontWeight: 700, fontSize: 13 }}>
           FOUNDER PROFILE
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 40, alignItems: "center", marginTop: 16 }}>
-          <Image
-            src="/founder.jpg"
-            alt="Zahid Khan (Khan Zahid), founder of WebXArtist Institute & Agency"
-            width={320}
-            height={320}
-            priority
-            style={{ borderRadius: 24, objectFit: "cover", maxWidth: "100%", height: "auto" }}
-          />
-          <div style={{ flex: "1 1 320px", minWidth: 280 }}>
-            <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
-              Zahid Khan
-            </h1>
-            <p style={{ fontSize: 20, color: "#b9bedd", margin: "0 0 16px" }}>
-              Also known as <strong style={{ color: "#fff" }}>Khan Zahid</strong> — founder of{" "}
-              <strong style={{ color: "#fff" }}>WebXArtist Institute &amp; Agency</strong> and a digital creator.
-            </p>
-            <p style={{ fontSize: 17, lineHeight: 1.7, color: "#c9cdea" }}>
-              Born in Mumbai and a graduate of Mumbai University, Zahid Khan is passionate
-              about helping youngsters build a better world. Through WebXArtist, he works to
-              give young people practical digital skills and a path into creative careers.
-            </p>
-            <p style={{ marginTop: 24, display: "flex", gap: 16, flexWrap: "wrap" }}>
-              <a href={INSTAGRAM} target="_blank" rel="noreferrer"
-                 style={{ background: "#ff7a1a", color: "#fff", padding: "12px 22px", borderRadius: 999, fontWeight: 700, textDecoration: "none" }}>
-                Instagram @zahidkhan.x08
-              </a>
-              <Link href="/about"
-                 style={{ border: "1px solid #3a4070", color: "#e8eaf6", padding: "12px 22px", borderRadius: 999, fontWeight: 600, textDecoration: "none" }}>
-                About WebXArtist
-              </Link>
-            </p>
-          </div>
+        <div style={{ maxWidth: 820, marginTop: 16 }}>
+          <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
+            Zahid Khan
+          </h1>
+          <p style={{ fontSize: 20, color: "#b9bedd", margin: "0 0 16px" }}>
+            Also known as <strong style={{ color: "#fff" }}>Khan Zahid</strong> — founder of{" "}
+            <strong style={{ color: "#fff" }}>WebXArtist Institute &amp; Agency</strong> and a digital creator.
+          </p>
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: "#c9cdea" }}>
+            Born in Mumbai and a graduate of Mumbai University, Zahid Khan is passionate
+            about helping youngsters build a better world. Through WebXArtist, he works to
+            give young people practical digital skills and a path into creative careers.
+          </p>
+          <p style={{ marginTop: 24, display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer"
+               style={{ background: "#ff7a1a", color: "#fff", padding: "12px 22px", borderRadius: 999, fontWeight: 700, textDecoration: "none" }}>
+              Instagram @zahidkhan.x08
+            </a>
+            <Link href="/about"
+               style={{ border: "1px solid #3a4070", color: "#e8eaf6", padding: "12px 22px", borderRadius: 999, fontWeight: 600, textDecoration: "none" }}>
+              About WebXArtist
+            </Link>
+          </p>
         </div>
       </section>
 
