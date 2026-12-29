@@ -350,7 +350,7 @@ export default function ContactUs() {
                 </div>
               )}
 
-              {/* Submit */}
+              <p className="text-center text-xs leading-5 text-slate-400">By submitting this form, you agree that WebXArtist may contact you about your enquiry. We handle your details as described in our <a href="/privacy-policy" className="font-medium text-cyan-400 underline">Privacy Policy</a> and <a href="/terms" className="font-medium text-cyan-400 underline">Terms &amp; Conditions</a>.</p>{/* Submit */}
               <button
                 type="submit"
                 disabled={loading}

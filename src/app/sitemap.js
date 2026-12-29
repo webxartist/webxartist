@@ -11,7 +11,7 @@ export default function sitemap() {
   // STATIC PAGES
   // =====================================================
 
-  const staticPages = [
+  const staticPages = [{ url: `${baseUrl}/privacy-policy`, lastModified: today, changeFrequency: "yearly", priority: 0.5 }, { url: `${baseUrl}/terms`, lastModified: today, changeFrequency: "yearly", priority: 0.5 }, { url: `${baseUrl}/refund-policy`, lastModified: today, changeFrequency: "yearly", priority: 0.5 }, { url: `${baseUrl}/cookie-policy`, lastModified: today, changeFrequency: "yearly", priority: 0.5 },
     {
       url: `${baseUrl}/`,
       lastModified: today,
