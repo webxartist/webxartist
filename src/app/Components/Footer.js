@@ -193,7 +193,7 @@ export default function Footer() {
         </motion.div>
       </div>
 
-      {/* Bottom Bar */}
+      <nav aria-label="Legal" className="relative z-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 pb-6 text-[13px] text-slate-400"><Link href="/privacy-policy" className="hover:text-cyan-400">Privacy Policy</Link><Link href="/terms" className="hover:text-cyan-400">Terms &amp; Conditions</Link><Link href="/refund-policy" className="hover:text-cyan-400">Refund &amp; Cancellation Policy</Link><Link href="/cookie-policy" className="hover:text-cyan-400">Cookie Policy</Link><button type="button" onClick={() => window.dispatchEvent(new Event("wxa-open-cookie-settings"))} className="hover:text-cyan-400">Cookie Settings</button></nav>{/* Bottom Bar */}
       <div className="relative z-10 border-t border-white/10 px-6 py-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-slate-500 text-[13px]">
