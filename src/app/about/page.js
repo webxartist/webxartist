@@ -10,12 +10,12 @@ import FounderSection from "../Components/founder/FounderSection";
 // ✅ SEO METADATA (FIXED)
 export const metadata = {
   title:
-    "About Us Institute & Agency | Digital Marketing & Web Development in Mumbra",
+    "About Our Institute & Agency | Digital Marketing & Web Development in Mumbra",
   description:
     "WebXArtist Institute & Agency is a  digital marketing and website development company in Mumbra, Thane. We specialize in Meta Ads, SEO, branding, web development, and IT training.",
 
   openGraph: {
-    title: "About Us Institute & Agency",
+    title: "About Our Institute & Agency",
     description:
       "Website Development, Digital Marketing, Meta Ads, SEO & IT Training in Mumbra, Thane.",
     url: "https://www.webxartist.com/about",

@@ -24,12 +24,12 @@ export async function generateMetadata({ params }) {
   if (!location) {
     return {
       title: "Location Not Found",
-      robots: isCoreLocation(location.slug) ? { index: true, follow: true } : { index: false, follow: true },
     };
   }
 
   return {
     title: location.seo?.title || location.title,
+    robots: isCoreLocation(location?.slug) ? { index: true, follow: true } : { index: false, follow: true },
 
     description: location.seo?.description || location.shortDescription,
 

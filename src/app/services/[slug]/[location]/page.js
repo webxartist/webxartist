@@ -112,10 +112,7 @@ export async function generateMetadata({ params }) {
 
       description: "The requested page could not be found.",
 
-      robots: {
-        index: false,
-        follow: false,
-      },
+      robots: isCoreLocation(location?.slug) ? { index: true, follow: true } : { index: false, follow: true },
     };
   }
 
@@ -211,21 +208,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
 
-    robots: {
-      index: true,
-      follow: true,
-
-      googleBot: {
-        index: true,
-        follow: true,
-
-        "max-image-preview": "large",
-
-        "max-video-preview": -1,
-
-        "max-snippet": -1,
-      },
-    },
+    robots: isCoreLocation(location?.slug) ? { index: true, follow: true } : { index: false, follow: true },
 
     openGraph: {
       title,
@@ -616,7 +599,8 @@ export default async function Page({ params }) {
           <Breadcrumb items={breadcrumb} />
         </div>
 
-        
+        
+      <ServiceLocationHero service={service} location={location} />
       {isCoreLocation(location.slug) && (<section className="py-14"><div className="container mx-auto px-4 max-w-4xl"><h2 className="text-3xl font-bold mb-4">{service.name} for {location.city} businesses</h2><p className="mb-4">{coreCityContent[location.slug]}</p><p>Every {location.city} project starts with a free audit of your current website, Google profile and local competitors, followed by a fixed quote before work begins.</p></div></section>)}
 
         <ServiceLocationOverview service={service} location={location} />
