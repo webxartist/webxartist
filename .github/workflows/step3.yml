@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ADMIN_SESSION_SECRET: build-only-placeholder
+      MONGODB_URI: mongodb://127.0.0.1:27017/buildonly
+      NEXTAUTH_SECRET: build-only-placeholder
+      JWT_SECRET: build-only-placeholder
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,7 +92,7 @@ jobs:
         run: |
           git config user.name "WebXArtist"
           git config user.email "webxartist@gmail.com"
-          git rm -f .github/workflows/step3.yml
-          git add -A
+          git add src public
+          git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "Step 3: core cities indexed with unique content, other city pages noindex, fix duplicate-brand titles and sitemap lastmod"
           git push origin step3-city-indexing
