@@ -7,6 +7,8 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-latest
+    env:
+      ADMIN_SESSION_SECRET: build-only-placeholder
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +25,6 @@ jobs:
           def wr(p,s): pathlib.Path(p).write_text(s)
           def sub(p,pat,rep,count=0,flags=0):
               s=rd(p); n=len(re.findall(pat,s,flags)); s=re.sub(pat,rep,s,count=count,flags=flags); wr(p,s); print(p,pat[:50],n); return n
-          # 1 core cities + unique content in lib
           p='src/lib/serviceLocation.js'; s=rd(p)
           if 'isCoreLocation' not in s:
               s+='''
@@ -38,7 +39,6 @@ jobs:
           };
           '''
               wr(p,s)
-          # 2 city page: title, robots, unique core section, spacing
           p='src/app/services/[slug]/[location]/page.js'; s=rd(p); print(s[s.find('generateMetadata'):s.find('generateMetadata')+2600])
           s=s.replace('getServiceLocation,','getServiceLocation, isCoreLocation, coreCityContent,',1)
           s=re.sub(r'(const title =[^;]*?) \| \$\{brandName\}',r'\1',s,count=1)
@@ -50,17 +50,14 @@ jobs:
               sec='''\1\n      {isCoreLocation(location.slug) && (<section className="py-14"><div className="container mx-auto px-4 max-w-4xl"><h2 className="text-3xl font-bold mb-4">{service.name} for {location.city} businesses</h2><p className="mb-4">{coreCityContent[location.slug]}</p><p>Every {location.city} project starts with a free audit of your current website, Google profile and local competitors, followed by a fixed quote before work begins.</p></div></section>)}'''
               s,n=re.subn(r'(<ServiceLocationHero[^>]*/>)',sec,s,count=1,flags=re.S); print('core section',n)
           wr(p,s)
-          # 3 locations/[slug]: noindex non-core, strip duplicate brand
           p='src/app/locations/[slug]/page.js'; s=rd(p); print('LOCATIONS PAGE HEAD\n',s[:2600])
           if 'isCoreLocation' not in s:
-              if 'serviceLocation' in s: s=re.sub(r'from "@/lib/serviceLocation"', 'from "@/lib/serviceLocation"', s)
               s=re.sub(r'(import[^;]*from "@/lib/serviceLocation";)', lambda m: m.group(1).replace('} from',', isCoreLocation } from') if 'isCoreLocation' not in m.group(1) else m.group(1), s, count=1)
               if 'isCoreLocation' not in s: s='import { isCoreLocation } from "@/lib/serviceLocation";\n'+s
           expr='location.slug' if 'location.slug' in s else ('params.slug' if 'params.slug' in s else 'slug')
           if 'robots:' not in s:
               s,n=re.subn(r'(\n(\s*)title:[^\n]*,\n)',r'\1\2robots: isCoreLocation('+expr+r') ? { index: true, follow: true } : { index: false, follow: true },\n',s,count=1); print('locations robots',n,expr)
           s=s.replace(' | WebXArtist','',1); wr(p,s)
-          # 4 duplicate brand: first title occurrence per page + service data seo titles
           for f in pathlib.Path('src/app').rglob('page.js'):
               s=f.read_text(); lines=s.split('\n')
               for i,l in enumerate(lines):
@@ -72,7 +69,6 @@ jobs:
           p='src/data/services.js'; s=rd(p); s=s.replace(' | WebXArtist','')
           s=s.replace('name: "SEO Services"','name: "SEO"').replace('"seo services"','"SEO services"').replace('"seo ','"SEO ')
           wr(p,s)
-          # 5 sitemap: core only, stable lastmod, monthly, add core location pages
           p='src/app/sitemap.js'; s=rd(p)
           s=s.replace('getAllServiceLocationPages }','getAllServiceLocationPages, isCoreLocation, coreLocationSlugs }')
           s=re.sub(r'const today = new Date\(\);','const today = new Date("2026-12-29T00:00:00.000Z"); // stable lastmod: update only when content changes',s)
@@ -81,7 +77,6 @@ jobs:
           if 'locationPages' not in s:
               s=s.replace('return [...staticPages, ...servicePages, ...serviceLocationPages];','const locationPages = [{ url: `${baseUrl}/locations`, lastModified: today, changeFrequency: "monthly", priority: 0.7 }, ...coreLocationSlugs.map((slug) => ({ url: `${baseUrl}/locations/${slug}`, lastModified: today, changeFrequency: "monthly", priority: 0.7 }))];\n  return [...staticPages, ...servicePages, ...locationPages, ...serviceLocationPages];')
           wr(p,s); print(s[-1400:])
-          # 6 heading spacing in city components
           for f in list(pathlib.Path('src/app/Components/serviceLocation').glob('*.js')):
               s=f.read_text(); s=re.sub(r'\}in ',r'} in ',s); s=re.sub(r' in\{',r' in {',s); f.write_text(s)
           print('done')
