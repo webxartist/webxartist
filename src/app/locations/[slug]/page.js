@@ -1,3 +1,4 @@
+import { isCoreLocation } from "@/lib/serviceLocation";
 import { notFound } from "next/navigation";
 
 import locations from "@/data/locations";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }) {
 
   if (!location) {
     return {
-      title: "Location Not Found | WebXArtist",
+      title: "Location Not Found",
+      robots: isCoreLocation(location.slug) ? { index: true, follow: true } : { index: false, follow: true },
     };
   }
 

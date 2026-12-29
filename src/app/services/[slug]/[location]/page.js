@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import {
   getAllServiceLocationPages,
-  getServiceLocation,
+  getServiceLocation, isCoreLocation, coreCityContent,
 } from "@/lib/serviceLocation";
 
 import Breadcrumb from "@/app/Components/common/Breadcrumb";
@@ -133,7 +133,7 @@ export async function generateMetadata({ params }) {
   |--------------------------------------------------------------------------
   */
 
-  const title = `${serviceName} in ${cityName} | ${brandName}`;
+  const title = `${serviceName} in ${cityName}`;
 
   /*
   |--------------------------------------------------------------------------
@@ -616,7 +616,8 @@ export default async function Page({ params }) {
           <Breadcrumb items={breadcrumb} />
         </div>
 
-        <ServiceLocationHero service={service} location={location} />
+        
+      {isCoreLocation(location.slug) && (<section className="py-14"><div className="container mx-auto px-4 max-w-4xl"><h2 className="text-3xl font-bold mb-4">{service.name} for {location.city} businesses</h2><p className="mb-4">{coreCityContent[location.slug]}</p><p>Every {location.city} project starts with a free audit of your current website, Google profile and local competitors, followed by a fixed quote before work begins.</p></div></section>)}
 
         <ServiceLocationOverview service={service} location={location} />
 

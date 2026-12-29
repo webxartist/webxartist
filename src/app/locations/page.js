@@ -2,7 +2,7 @@ import Link from "next/link";
 import locations from "@/data/locations";
 
 export const metadata = {
-  title: "Locations We Serve | WebXArtist",
+  title: "Locations We Serve",
 
   description:
     "Explore WebXArtist website development, branding, SEO and digital marketing services across Mumbai, Thane, Mumbra, Navi Mumbai and nearby cities.",

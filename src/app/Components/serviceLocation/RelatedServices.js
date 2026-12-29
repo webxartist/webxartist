@@ -25,7 +25,7 @@ export default function RelatedServices({ location, currentService }) {
           </h2>
 
           <p className="text-slate-400 mt-5 max-w-3xl mx-auto">
-            Explore our complete range of digital services available in{" "}
+            Explore our complete range of digital services available in {" "}
             {location.city}.
           </p>
         </div>

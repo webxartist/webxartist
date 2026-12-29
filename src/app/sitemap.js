@@ -1,11 +1,11 @@
 import services from "@/data/services";
-import { getAllServiceLocationPages } from "@/lib/serviceLocation";
+import { getAllServiceLocationPages, isCoreLocation, coreLocationSlugs } from "@/lib/serviceLocation";
 
 const baseUrl = "https://www.webxartist.com";
 
 export default function sitemap() {
   // Automatically uses the current date whenever sitemap is generated
-  const today = new Date();
+  const today = new Date("2026-12-29T00:00:00.000Z"); // stable lastmod: update only when content changes
 
   // =====================================================
   // STATIC PAGES
@@ -15,13 +15,13 @@ export default function sitemap() {
     {
       url: `${baseUrl}/`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
@@ -33,25 +33,25 @@ export default function sitemap() {
     {
       url: `${baseUrl}/services`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/pricing`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/whyus`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contactus`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.7,
     },
   ];
@@ -63,7 +63,7 @@ export default function sitemap() {
   const servicePages = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: today,
-    changeFrequency: "daily",
+    changeFrequency: "monthly",
     priority: 0.9,
   }));
 
@@ -71,11 +71,11 @@ export default function sitemap() {
   // SERVICE + LOCATION PAGES
   // =====================================================
 
-  const serviceLocationPages = getAllServiceLocationPages().map(
+  const serviceLocationPages = getAllServiceLocationPages().filter(({ location }) => isCoreLocation(location.slug)).map(
     ({ service, location }) => ({
       url: `${baseUrl}/services/${service.slug}/${location.slug}`,
       lastModified: today,
-      changeFrequency: "daily",
+      changeFrequency: "monthly",
       priority: 0.8,
     }),
   );
@@ -84,5 +84,6 @@ export default function sitemap() {
   // COMPLETE SITEMAP
   // =====================================================
 
-  return [...staticPages, ...servicePages, ...serviceLocationPages];
+  const locationPages = [{ url: `${baseUrl}/locations`, lastModified: today, changeFrequency: "monthly", priority: 0.7 }, ...coreLocationSlugs.map((slug) => ({ url: `${baseUrl}/locations/${slug}`, lastModified: today, changeFrequency: "monthly", priority: 0.7 }))];
+  return [...staticPages, ...servicePages, ...locationPages, ...serviceLocationPages];
 }

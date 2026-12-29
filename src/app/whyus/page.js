@@ -14,7 +14,7 @@ import Instagram from "@/app/Components/Instgram";
 // ✅ SEO Metadata
 export const metadata = {
   title:
-    "Why Choose WebXArtist | Website Development, Branding & Digital Marketing Company",
+    "Why Choose Us | Website Development, Branding & Digital Marketing Company",
 
   description:
     "Discover why businesses across India trust WebXArtist for website development, branding, SEO, digital marketing, graphic design, and complete business growth solutions.",
@@ -24,7 +24,7 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "Why Choose WebXArtist",
+    title: "Why Choose Us",
 
     description:
       " website development, branding, SEO, graphic design and digital marketing services for startups and businesses.",
@@ -38,7 +38,7 @@ export const metadata = {
         url: "/about.webp",
         width: 1200,
         height: 630,
-        alt: "Why Choose WebXArtist",
+        alt: "Why Choose Us",
       },
     ],
 
@@ -85,7 +85,7 @@ export default function Page() {
 
         url: "https://www.webxartist.com/whyus",
 
-        name: "Why Choose WebXArtist",
+        name: "Why Choose Us",
 
         description:
           "Learn why WebXArtist is trusted for website development, branding, SEO, digital marketing and complete business growth solutions.",

@@ -229,7 +229,7 @@ const services = [
     ],
 
     seo: {
-      title: "Website Development Services | WebXArtist",
+      title: "Website Development Services",
 
       description:
         "Website development services including business websites, e-commerce, landing pages, and custom web applications.",
@@ -459,7 +459,7 @@ const services = [
     ],
 
     seo: {
-      title: "Google Ads Services | WebXArtist",
+      title: "Google Ads Services",
 
       description:
         "Google Ads management services including Search Ads, Display Ads, Shopping Ads, YouTube Ads, Performance Max, and Remarketing to generate leads and increase sales.",
@@ -684,7 +684,7 @@ const services = [
     ],
 
     seo: {
-      title: "Meta Ads Management Services | WebXArtist",
+      title: "Meta Ads Management Services",
 
       description:
         "Facebook & Instagram ads management including campaign strategy, audience targeting, ad creatives, and performance reporting.",
@@ -905,7 +905,7 @@ const services = [
     ],
 
     seo: {
-      title: "Google Business Profile Optimization Services | WebXArtist",
+      title: "Google Business Profile Optimization Services",
 
       description:
         "Improve your Google Business Profile, Google Maps visibility, local search presence, and customer enquiries with professional local SEO services from WebXArtist.",
@@ -926,7 +926,7 @@ const services = [
   {
     id: 5,
     slug: "seo-services",
-    name: "SEO Services",
+    name: "SEO",
 
     image: "/seo.webp",
     heroImage: "/seo.webp",
@@ -1126,7 +1126,7 @@ const services = [
     ],
 
     seo: {
-      title: "SEO Services | WebXArtist",
+      title: "SEO Services",
 
       description:
         "SEO services including on-page SEO, off-page SEO, technical SEO, local SEO, and Google Business Profile optimization.",
@@ -1347,7 +1347,7 @@ const services = [
     ],
 
     seo: {
-      title: "Social Media Management Services | WebXArtist",
+      title: "Social Media Management Services",
 
       description:
         "Social media management services for Instagram, Facebook, LinkedIn, and business branding.",
@@ -1567,7 +1567,7 @@ const services = [
     ],
 
     seo: {
-      title: "Content Creation Services | WebXArtist",
+      title: "Content Creation Services",
 
       description:
         "Content creation services including website content, blogs, SEO content, social media captions, and copywriting.",
@@ -1788,7 +1788,7 @@ const services = [
     ],
 
     seo: {
-      title: "Website Maintenance & Support Services | WebXArtist",
+      title: "Website Maintenance & Support Services",
 
       description:
         "Website maintenance and support services including security monitoring, website updates, backups, performance optimization, bug fixes, and ongoing technical support.",

@@ -97,7 +97,7 @@ const serviceAreas = [
 */
 
 export const metadata = {
-  title: "Website Development & Digital Marketing Services | WebXArtist",
+  title: "Website Development & Digital Marketing Services",
 
   description:
     "WebXArtist Institute & Agency provides website development, SEO, Google Ads, Meta Ads, Google Business Profile optimization, social media management, content creation, and website maintenance services for businesses across India.",
