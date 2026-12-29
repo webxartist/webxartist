@@ -1,0 +1,22 @@
+name: step3-audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: step3-city-indexing
+      - name: Audit anchors
+        run: |
+          echo '=== sitemap.js ==='; cat src/app/sitemap.js
+          echo '=== page metadata ==='; grep -n -A 40 'generateMetadata' 'src/app/services/[slug]/[location]/page.js' | head -n 90
+          echo '=== page JSX return ==='; grep -n -A 30 'ServiceLocationHero' 'src/app/services/[slug]/[location]/page.js' | tail -n 60
+          echo '=== serviceLocation exports/locations ==='; grep -n 'export\|slug:' src/lib/serviceLocation.js | head -n 80
+          echo '=== duplicate brand titles ==='; grep -RInE 'title:[^\n]*WebXArtist|const title =' src --include='*.js' | head -n 80
+          echo '=== spelling candidates ==='; grep -RInEi 'seperate|occured|managment|developement|maintanance|guarentee|recieve|busines|optimas|e-comerce|websit[^e]|servcies|desgining|markting' src --include='*.js' | head -n 80 || true
+          echo '=== heading spacing ==='; grep -RInE '^\s*(in|for|with|near)$' src/app/Components/serviceLocation 'src/app/services/[slug]/[location]/page.js' || true
+          echo '=== public sitemaps ==='; ls -l public | grep -i sitemap || true
