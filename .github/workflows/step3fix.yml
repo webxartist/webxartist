@@ -1,4 +1,4 @@
-name: step3-fix
+name: step3-fix2
 on:
   push:
     branches: [step3-city-indexing]
@@ -25,26 +25,26 @@ jobs:
           import re,pathlib
           def rd(p): return pathlib.Path(p).read_text()
           def wr(p,s): pathlib.Path(p).write_text(s)
+          def clean(s): return re.sub(r'(follow: true \},)\n\s*\},',r'\1',s)
           cond='robots: isCoreLocation(location?.slug) ? { index: true, follow: true } : { index: false, follow: true }'
           p='src/app/services/[slug]/[location]/page.js'; s=rd(p)
-          s,n=re.subn(r'robots:\s*\{[^}]*\}',cond,s); print('city robots replaced',n)
+          s,n=re.subn(r'robots:\s*\{[^}]*\}',cond,s); s=clean(s); print('city robots',n)
           s=''.join(c for c in s if c=='\n' or c=='\t' or ord(c)>=32)
           if '<ServiceLocationHero service' not in s:
               s=s.replace('{isCoreLocation(location.slug) && (<section','<ServiceLocationHero service={service} location={location} />\n      {isCoreLocation(location.slug) && (<section',1); print('hero restored')
           wr(p,s)
-          p='src/app/locations/[slug]/page.js'; s=rd(p); print(s[:3000])
+          p='src/app/locations/[slug]/page.js'; s=rd(p)
           s=re.sub(r'\n\s*robots: isCoreLocation\(location\.slug\)[^\n]*','',s,count=1)
           if 'robots:' in s:
-              s,n=re.subn(r'robots:\s*\{[^}]*\}',cond,s); print('locations robots replaced',n)
+              s,n=re.subn(r'robots:\s*\{[^}]*\}',cond,s); s=clean(s); print('locations robots',n)
           else:
               parts=s.split('title:',2)
-              if len(parts)==3:
-                  head,mid,tail=parts; line,tail2=tail.split('\n',1); s=head+'title:'+mid+'title:'+line+'\n    '+cond+',\n'+tail2; print('locations robots inserted')
+              head,mid,tail=parts; line,tail2=tail.split('\n',1); s=head+'title:'+mid+'title:'+line+'\n    '+cond+',\n'+tail2; print('locations inserted')
           wr(p,s)
-          p='src/app/about/page.js'; s=rd(p).replace('About Us Institute & Agency','About Our Institute & Agency'); wr(p,s)
+          p='src/app/about/page.js'; wr(p,rd(p).replace('About Us Institute & Agency','About Our Institute & Agency'))
           print('done')
           PY
-          git diff --stat; git diff src/app/services src/app/locations src/app/about | head -n 120
+          git diff src/app/services src/app/locations src/app/about | head -n 100
       - run: npm ci && npm run build
       - run: |
           git config user.name WebXArtist; git config user.email webxartist@gmail.com
