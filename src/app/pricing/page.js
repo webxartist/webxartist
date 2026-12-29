@@ -75,6 +75,7 @@ export const metadata = {
 // ============================================================
 
 import React from "react";
+import Link from 'next/link';
 
 import Whatsapp from "../Components/WhatsApp";
 import Instagram from "../Components/Instgram";
@@ -294,7 +295,17 @@ export default function Page() {
         ==================================================== */}
 
         <ReferandEarn />
-      </main>
+      <section className="bg-slate-50 px-4 py-14">
+<div className="mx-auto max-w-5xl text-center">
+<h2 className="text-3xl font-bold text-slate-900">Pricing for Mumbra businesses</h2>
+<p className="mt-3 text-slate-600">Based in Mumbra? See how these packages apply locally, with FAQs, reviews and portfolio examples.</p>
+<div className="mt-6 flex flex-wrap justify-center gap-3">
+<Link href="/services/website-development/mumbra" className="rounded-full bg-indigo-600 px-5 py-3 font-semibold text-white">Website development in Mumbra</Link>
+<Link href="/locations/mumbra" className="rounded-full border border-indigo-300 px-5 py-3 font-semibold text-indigo-700">Digital marketing in Mumbra</Link>
+<Link href="/services/seo/mumbra" className="rounded-full border border-slate-300 px-5 py-3 font-semibold text-slate-700">SEO in Mumbra</Link>
+<Link href="/services/google-ads/mumbra" className="rounded-full border border-slate-300 px-5 py-3 font-semibold text-slate-700">Google Ads in Mumbra</Link>
+</div></div></section>
+</main>
 
       {/* ======================================================
           FLOATING CONTACT ACTIONS

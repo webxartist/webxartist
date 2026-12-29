@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import MumbraSeoSection, { MumbraSchema } from '@/app/Components/MumbraSeoSection';
+import Portfolio from '@/app/Components/Portfolio';
 
 import {
   getAllServiceLocationPages,
@@ -130,7 +132,8 @@ export async function generateMetadata({ params }) {
   |--------------------------------------------------------------------------
   */
 
-  const title = `${serviceName} in ${cityName}`;
+  const isMumbraWebsite = service.slug === 'website-development' && location.slug === 'mumbra';
+  const title = isMumbraWebsite ? 'Website Designer in Mumbra | Website Development from ₹12,000' : `${serviceName} in ${cityName}`;
 
   /*
   |--------------------------------------------------------------------------
@@ -195,12 +198,13 @@ export async function generateMetadata({ params }) {
   |--------------------------------------------------------------------------
   */
 
+  const metaDescription = isMumbraWebsite ? 'Website designer in Mumbra for fast, mobile-friendly business websites from ₹12,000. WhatsApp enquiries, local SEO, portfolio, reviews & FAQs. Get a free quote.' : description;
   return {
     metadataBase: new URL(baseUrl),
 
     title,
 
-    description,
+    description: metaDescription,
 
     keywords,
 
@@ -615,7 +619,12 @@ export default async function Page({ params }) {
 
         <ServiceLocationFAQ service={service} location={location} />
 
-        <RelatedLocations service={service} currentLocation={location.slug} />
+        {service.slug==='website-development' && location.slug==='mumbra' && (<>
+<Portfolio />
+<MumbraSeoSection variant="website" />
+<MumbraSchema variant="website" />
+</>)}
+<RelatedLocations service={service} currentLocation={location.slug} />
 
         <RelatedServices location={location} currentService={service.slug} />
       </main>

@@ -117,15 +117,14 @@ const locations = [
       "maintenance-and-support",
     ],
 
-    title: "Digital Solutions for Businesses in Mumbra",
+    title: "Digital Marketing in Mumbra | SEO, Google Ads & Social Media",
 
     shortDescription:
       "Website development, SEO, digital marketing and technology solutions for businesses in Mumbra.",
 
-    description:
-      "WebXArtist provides website development, Next.js and MERN Stack development, e-commerce development, SEO, digital marketing, Google Ads, Meta Ads, social media management, branding and technology solutions for businesses and organizations in Mumbra.",
+    description: "Digital marketing in Mumbra from ₹7,999: Google Business Profile, local SEO, Google Ads, Meta Ads & social media with clear pricing, reviews and FAQs.",
 
-    heroTitle: "Digital Solutions for Businesses in Mumbra",
+    heroTitle: "Digital Marketing in Mumbra",
 
     heroSubtitle:
       "Build and grow your online presence with modern websites, SEO, digital marketing and technology solutions for your Mumbra business.",

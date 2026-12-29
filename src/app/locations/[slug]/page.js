@@ -1,4 +1,6 @@
 import { isCoreLocation } from "@/lib/serviceLocation";
+import MumbraSeoSection, { MumbraSchema } from '@/app/Components/MumbraSeoSection';
+import Portfolio from '@/app/Components/Portfolio';
 import { notFound } from "next/navigation";
 
 import locations from "@/data/locations";
@@ -94,6 +96,11 @@ export default function LocationPage({ params }) {
 
       {/* CTA */}
       <LocationCTA location={location} />
-    </main>
+    {location.slug==='mumbra' && (<>
+<Portfolio />
+<MumbraSeoSection variant="marketing" />
+<MumbraSchema variant="marketing" />
+</>)}
+</main>
   );
 }
