@@ -13,6 +13,11 @@ jobs:
           ref: step3-city-indexing
       - run: |
           if grep -q MONGODB_URI .github/workflows/step3.yml; then echo already; exit 0; fi
-          python3 -c "import pathlib; p=pathlib.Path('.github/workflows/step3.yml'); s=p.read_text(); s=s.replace('ADMIN_SESSION_SECRET: build-only-placeholder','ADMIN_SESSION_SECRET: build-only-placeholder\n      MONGODB_URI: mongodb://127.0.0.1:27017/buildonly\n      NEXTAUTH_SECRET: build-only-placeholder\n      JWT_SECRET: build-only-placeholder'); p.write_text(s)"
-          git config user.name WebXArtist; git config user.email webxartist@gmail.com
-          git add .github/workflows/step3.yml; git commit -m "Add build-only env placeholders"; git push origin step3-city-indexing
+          sed -i '/ADMIN_SESSION_SECRET/a\      MONGODB_URI: mongodb://127.0.0.1:27017/buildonly\n      NEXTAUTH_SECRET: build-only-placeholder\n      JWT_SECRET: build-only-placeholder' .github/workflows/step3.yml
+          grep -A4 'env:' .github/workflows/step3.yml
+          git config user.name WebXArtist
+          git config user.email webxartist@gmail.com
+          git rm -f .github/workflows/step3patch.yml
+          git add .github/workflows/step3.yml
+          git commit -m "Add build-only env placeholders"
+          git push origin step3-city-indexing
