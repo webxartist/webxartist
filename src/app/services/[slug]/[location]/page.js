@@ -190,7 +190,7 @@ export async function generateMetadata({ params }) {
       : `${baseUrl}${
           service.heroImage.startsWith("/") ? "" : "/"
         }${service.heroImage}`
-    : `${baseUrl}/about.png`;
+    : `${baseUrl}/about.webp`;
 
   /*
   |--------------------------------------------------------------------------

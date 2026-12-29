@@ -46,7 +46,7 @@ const technologies = [
   },
   {
     name: "Adobe Illustrator",
-    image: "/tool.png",
+    image: "/tool.webp",
     description: " logo and brand identity design.",
   },
   {
@@ -120,7 +120,7 @@ export default function WhyTechnology() {
             >
               <div className="flex justify-center">
                 <div className="relative w-16 h-16">
-                  <Image
+                  <Image sizes="(max-width: 768px) 100vw, 50vw" loading="lazy"
                     src={tech.image}
                     alt={tech.name}
                     fill

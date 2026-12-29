@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import Link from "next/link";
 import { event } from "@/lib/analytics";
@@ -10,10 +11,10 @@ const Hero = () => {
   const [currentCard, setCurrentCard] = useState(0);
 
   const cardImages = [
-    "/hero-1.png",
-    "/hero-2.png",
-    "/hero-3.png",
-    "/hero-4.png",
+    "/hero-1.webp",
+    "/hero-2.webp",
+    "/hero-3.webp",
+    "/hero-4.webp",
   ];
 
   useEffect(() => {
@@ -49,9 +50,7 @@ const Hero = () => {
         {/* LEFT SECTION */}
         <motion.div
           className="md:w-1/2 space-y-8 text-center md:text-left"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={false}
         >
           {/* Eyebrow */}
           <motion.div
@@ -144,9 +143,7 @@ const Hero = () => {
         {/* RIGHT SECTION - CARD SLIDER */}
         <motion.div
           className="md:w-1/2 flex justify-center relative"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={false}
         >
           <div
             className="relative w-[300px] h-[280px] sm:w-[380px] sm:h-[360px] md:w-[440px] md:h-[410px] lg:w-[500px] lg:h-[460px] rounded-2xl overflow-hidden shadow-2xl border border-white/10"
@@ -156,16 +153,7 @@ const Hero = () => {
             }}
           >
             <AnimatePresence mode="wait">
-              <motion.img
-                key={currentCard}
-                src={cardImages[currentCard]}
-                alt="WebXArtist Work"
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.8 }}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+              <motion.div key={currentCard} initial={currentCard === 0 ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0"><Image src={cardImages[currentCard]} alt="Digital Marketing Dashboard" width={1000} height={1000} sizes="(max-width: 640px) 300px, (max-width: 768px) 380px, (max-width: 1024px) 440px, 500px" priority={currentCard === 0} loading={currentCard === 0 ? undefined : "lazy"} className="w-full h-full object-cover" /></motion.div>
             </AnimatePresence>
 
             {/* subtle bottom gradient bar echoing brand */}

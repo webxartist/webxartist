@@ -42,7 +42,7 @@ export const metadata = {
 
     images: [
       {
-        url: "/pricing-banner.png",
+        url: "/pricing-banner.jpg",
         width: 1200,
         height: 630,
         alt: "WebXArtist Digital Services Pricing and Packages",
@@ -61,7 +61,7 @@ export const metadata = {
     description:
       "Explore WebXArtist pricing for website development, digital marketing, advertising, branding and creative services across India.",
 
-    images: ["/pricing-banner.png"],
+    images: ["/pricing-banner.jpg"],
   },
 
   robots: {

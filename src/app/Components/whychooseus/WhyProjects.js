@@ -9,28 +9,28 @@ const projects = [
   {
     title: "Corporate Business Website",
     category: "Website Development",
-    image: "/project1.png",
+    image: "/project1.webp",
     description:
       "A modern corporate website focused on lead generation, brand credibility, and SEO performance.",
   },
   {
     title: "E-Commerce Store",
     category: "E-Commerce",
-    image: "/project2.png",
+    image: "/project2.webp",
     description:
       "A scalable online shopping platform with secure payments, product management, and responsive design.",
   },
   {
     title: "Restaurant Website",
     category: "Restaurant",
-    image: "/project3.png",
+    image: "/project3.webp",
     description:
       "An engaging restaurant website featuring online reservations, digital menus, and Google Maps integration.",
   },
   {
     title: "Brand Identity Project",
     category: "Branding",
-    image: "/project4.png",
+    image: "/project4.webp",
     description:
       "Complete branding solution including logo design, brand guidelines, social media creatives, and marketing assets.",
   },
@@ -86,7 +86,7 @@ export default function WhyProjects() {
               className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:border-cyan-400/40 transition-all duration-500"
             >
               <div className="relative h-72 overflow-hidden">
-                <Image
+                <Image sizes="(max-width: 768px) 100vw, 50vw" loading="lazy"
                   src={project.image}
                   alt={project.title}
                   fill

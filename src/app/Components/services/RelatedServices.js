@@ -65,7 +65,7 @@ const RelatedServices = ({ currentSlug, category }) => {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {relatedServices.map((service, index) => {
               const serviceImage =
-                service.heroImage || service.image || "/placeholder.png";
+                service.heroImage || service.image || "/hero-1.webp";
 
               return (
                 <motion.div

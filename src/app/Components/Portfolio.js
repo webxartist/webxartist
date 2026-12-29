@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,31 +11,31 @@ const portfolioCategories = [
     items: [
       { title: "Website Template 1", image: "/web1.webp" },
       { title: "Website Template 2", image: "/web2.webp" },
-      { title: "Website Template 3", image: "/web3.svg" },
+      { title: "Website Template 3", image: "/web3.webp" },
     ],
   },
   {
     category: "Branding",
     items: [
-      { title: "Logo Design 1", image: "/branding1.jpg" },
-      { title: "Logo Design 2", image: "/branding2.jpg" },
-      { title: "Brand Identity Design", image: "/branding3.jpg" },
+      { title: "Logo Design 1", image: "/branding1.webp" },
+      { title: "Logo Design 2", image: "/branding2.webp" },
+      { title: "Brand Identity Design", image: "/branding3.webp" },
     ],
   },
   {
     category: "Graphic Design",
     items: [
-      { title: "Graphic Works", image: "/g1.jpg" },
-      { title: "Graphic Works", image: "/g3.jpg" },
-      { title: "Graphic Works", image: "/g4.jpg" },
+      { title: "Graphic Works", image: "/g1.webp" },
+      { title: "Graphic Works", image: "/g3.webp" },
+      { title: "Graphic Works", image: "/g4.webp" },
     ],
   },
   {
     category: "Print Design",
     items: [
-      { title: "Print Works", image: "/print1.jpg" },
-      { title: "Print Works", image: "/p2.jpg" },
-      { title: "Print Works", image: "/p3.jpg" },
+      { title: "Print Works", image: "/print1.webp" },
+      { title: "Print Works", image: "/p2.webp" },
+      { title: "Print Works", image: "/p3.webp" },
     ],
   },
   {
@@ -155,11 +156,7 @@ export default function Portfolio() {
 
               {/* Image */}
               <div className="relative w-full h-64 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.08]"
-                />
+                <Image src={item.image} alt={item.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" className="object-cover transition-transform duration-500 group-hover:scale-[1.08]" />
                 {/* base bottom gradient always faintly present for text legibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080a20]/90 via-[#080a20]/10 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-400" />
               </div>

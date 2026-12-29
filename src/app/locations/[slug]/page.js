@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
 
       images: [
         {
-          url: "/services-banner.png",
+          url: "/services-banner.jpg",
           width: 1200,
           height: 630,
           alt: location.title,

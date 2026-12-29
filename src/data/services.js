@@ -4,8 +4,8 @@ const services = [
     slug: "website-development",
     name: "Website Development",
 
-    image: "/webdevelopment.png",
-    heroImage: "/services/website-development-banner.jpg",
+    image: "/webdevelopment.webp",
+    heroImage: "/webdevelopment.webp",
 
     shortDescription: "Websites that help businesses grow online.",
 
@@ -256,8 +256,8 @@ const services = [
     slug: "google-ads",
     name: "Google Ads",
 
-    image: "/google-ads.png",
-    heroImage: "/services/google-ads-banner.jpg",
+    image: "/google-ads.webp",
+    heroImage: "/google-ads.webp",
 
     category: "Marketing",
 
@@ -486,8 +486,8 @@ const services = [
     slug: "meta-ads",
     name: "Meta Ads",
 
-    image: "/meta-ads.jpg",
-    heroImage: "/services/meta-ads-banner.jpg",
+    image: "/meta-ads.webp",
+    heroImage: "/meta-ads.webp",
 
     category: "Marketing",
 
@@ -707,8 +707,8 @@ const services = [
     slug: "google-my-business",
     name: "Google Business Profile",
 
-    image: "/google-my-business.png",
-    heroImage: "/services/google-my-business-banner.png",
+    image: "/google-my-business.webp",
+    heroImage: "/google-my-business.webp",
 
     category: "Marketing",
 
@@ -928,8 +928,8 @@ const services = [
     slug: "seo-services",
     name: "SEO Services",
 
-    image: "/seo.png",
-    heroImage: "/services/seo-banner.jpg",
+    image: "/seo.webp",
+    heroImage: "/seo.webp",
 
     category: "Digital Marketing",
 
@@ -1149,8 +1149,8 @@ const services = [
     slug: "social-media-management",
     name: "Social Media Management",
 
-    image: "/social.png",
-    heroImage: "/services/social-media-banner.jpg",
+    image: "/social.webp",
+    heroImage: "/social.webp",
 
     category: "Digital Marketing",
 
@@ -1369,8 +1369,8 @@ const services = [
     slug: "content-creation",
     name: "Content Creation",
 
-    image: "/content.png",
-    heroImage: "/services/content-creation-banner.jpg",
+    image: "/content.webp",
+    heroImage: "/content.webp",
 
     category: "Digital Marketing",
 
@@ -1590,8 +1590,8 @@ const services = [
     slug: "maintenance-and-support",
     name: "Maintenance & Support",
 
-    image: "/maintenance.png",
-    heroImage: "/services/maintenance-banner.png",
+    image: "/maintenance.webp",
+    heroImage: "/maintenance.webp",
 
     category: "Development",
 

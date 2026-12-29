@@ -143,7 +143,7 @@ export const metadata = {
 
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "WebXArtist - Web Development & Digital Marketing Agency",
@@ -162,7 +162,7 @@ export const metadata = {
     description:
       "Website development, Next.js, MERN, SEO, Google Ads, Meta Ads, branding and e-commerce solutions by WebXArtist.",
 
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 
   // ----------------------------------------------------

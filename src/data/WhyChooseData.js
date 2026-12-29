@@ -91,22 +91,22 @@ const whyChooseData = {
     {
       title: "Corporate Website",
       category: "Website Development",
-      image: "/projects/project1.jpg",
+      image: "/project1.webp",
     },
     {
       title: "Restaurant Website",
       category: "Business Website",
-      image: "/projects/project2.jpg",
+      image: "/project2.webp",
     },
     {
       title: "E-Commerce Store",
       category: "Online Store",
-      image: "/projects/project3.jpg",
+      image: "/project3.webp",
     },
     {
       title: "Brand Identity",
       category: "Branding",
-      image: "/projects/project4.jpg",
+      image: "/project4.webp",
     },
   ],
 

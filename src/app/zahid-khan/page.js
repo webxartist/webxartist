@@ -2,7 +2,7 @@ import Image from "next/image"; import Link from "next/link";
 
 const SITE = "https://www.webxartist.com";
 const PAGE_URL = SITE + "/zahid-khan";
-const PHOTO = SITE + "/zahid-khan.jpg"; const INSTAGRAM = "https://www.instagram.com/zahidkhan.x08/";
+const PHOTO = SITE + "/zahid-khan.webp"; const INSTAGRAM = "https://www.instagram.com/zahidkhan.x08/";
 
 export const metadata = {
   title: "Zahid Khan (Khan Zahid) | Founder of WebXArtist Institute & Agency",
@@ -120,7 +120,7 @@ export default function ZahidKhanPage() {
           FOUNDER PROFILE
         </p>
         <div style={{ maxWidth: 820, marginTop: 16 }}>
-          <Image src="/zahid-khan.jpg" alt="Zahid Khan (Khan Zahid), founder of WebXArtist Institute & Agency" width={360} height={450} priority style={{ borderRadius: 24, objectFit: "cover", maxWidth: "100%", height: "auto", marginBottom: 24 }} /> <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
+          <Image src="/zahid-khan.webp" alt="Zahid Khan (Khan Zahid), founder of WebXArtist Institute & Agency" width={360} height={450} priority style={{ borderRadius: 24, objectFit: "cover", maxWidth: "100%", height: "auto", marginBottom: 24 }} /> <h1 style={{ fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.05, margin: "0 0 12px" }}>
             Zahid Khan
           </h1>
           <p style={{ fontSize: 20, color: "#b9bedd", margin: "0 0 16px" }}>

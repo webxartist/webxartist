@@ -508,7 +508,7 @@ export default function AddServicePage() {
                     name="image"
                     value={form.image}
                     onChange={handleChange}
-                    placeholder="/webdevelopment.png"
+                    placeholder="/webdevelopment.webp"
                     className="w-full rounded-lg border px-4 py-3"
                   />
                 </div>

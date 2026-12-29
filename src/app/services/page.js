@@ -240,7 +240,7 @@ export const metadata = {
 
     images: [
       {
-        url: `${baseUrl}/services-banner.png`,
+        url: `${baseUrl}/services-banner.jpg`,
 
         width: 1200,
 
@@ -265,7 +265,7 @@ export const metadata = {
     description:
       "Website development, SEO, Google Ads, Meta Ads, Google Business Profile, social media management, content creation and website maintenance services by WebXArtist.",
 
-    images: [`${baseUrl}/services-banner.png`],
+    images: [`${baseUrl}/services-banner.jpg`],
   },
 };
 

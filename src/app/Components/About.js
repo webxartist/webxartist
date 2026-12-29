@@ -131,8 +131,8 @@ const About = () => {
           >
             <div className="relative w-full max-w-[480px] aspect-square rounded-2xl border border-white/10 overflow-hidden">
               <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-cyan-400 via-orange-400 to-amber-300 z-10" />
-              <Image
-                src="/about.png"
+              <Image sizes="(max-width: 768px) 100vw, 50vw" loading="lazy"
+                src="/about.webp"
                 alt="About WebXArtist"
                 fill
                 className="object-contain p-8"
