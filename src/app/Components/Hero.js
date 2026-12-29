@@ -55,7 +55,7 @@ const Hero = () => {
           {/* Eyebrow */}
           <motion.div
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[2px] text-slate-300"
-            initial={{ opacity: 0, y: -10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -67,7 +67,7 @@ const Hero = () => {
 
           <motion.h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight"
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.7 }}
           >
@@ -81,7 +81,7 @@ const Hero = () => {
 
           <motion.p
             className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-lg mx-auto md:mx-0"
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
@@ -93,7 +93,7 @@ const Hero = () => {
           {/* TRUST BADGES */}
           <motion.div
             className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
@@ -113,7 +113,7 @@ const Hero = () => {
           {/* CTA BUTTONS */}
           <motion.div
             className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.65 }}
           >
