@@ -5,7 +5,7 @@
 // ============================================================
 
 export const metadata = {
-  title: "Digital Marketing & Website Development Pricing | WebXArtist",
+  title: "Digital Marketing & Website Development Pricing",
 
   description:
     "Explore WebXArtist pricing for website development, eCommerce, SEO, Google Ads, Meta Ads, social media management, branding, graphic design and video editing services for businesses across India, including Mumbai, Thane and Mumbra.",

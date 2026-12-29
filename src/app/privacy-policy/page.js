@@ -1,7 +1,7 @@
 import LegalPage from "../Components/LegalPage";
 
 export const metadata = {
-  title: "Privacy Policy | WebXArtist",
+  title: "Privacy Policy",
   description: "How WebXArtist collects, uses, shares and protects personal information submitted through webxartist.com.",
   alternates: { canonical: "https://www.webxartist.com/privacy-policy" },
 };

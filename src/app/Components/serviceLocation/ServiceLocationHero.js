@@ -67,7 +67,7 @@ export default function ServiceLocationHero({ service, location }) {
             id="service-location-hero-title"
             className="mt-8 max-w-5xl text-4xl font-bold leading-tight text-white md:text-6xl"
           >
-            {serviceName} in{" "}
+            {serviceName} in {" "}
             <span className="bg-gradient-to-r from-cyan-400 via-orange-400 to-amber-300 bg-clip-text text-transparent">
               {locationName}
             </span>

@@ -34,7 +34,7 @@ export default function ServiceLocationFeatures({ service, location }) {
           </h2>
 
           <p className="text-slate-400 mt-5 max-w-3xl mx-auto leading-8">
-            Our {serviceName.toLowerCase()} solutions for businesses in{" "}
+            Our {serviceName.toLowerCase()} solutions for businesses in {" "}
             <strong className="text-slate-300">{locationName}</strong> are
             designed with performance, usability, scalability, and business
             growth in mind.

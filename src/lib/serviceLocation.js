@@ -476,3 +476,13 @@ export function getLocationServices(locationSlug) {
 */
 
 export { locations };
+
+// Step 3: only core cities stay indexed; other city pages stay live with noindex.
+export const coreLocationSlugs = ["mumbra", "thane", "navi-mumbai", "mumbai"];
+export const isCoreLocation = (slug) => coreLocationSlugs.includes(slug);
+export const coreCityContent = {
+  mumbra: "Mumbra is our home base, so we know how local customers actually search: by station, by landmark and by neighbourhood such as Kausa, Amrut Nagar and Shilphata. For Mumbra shops, clinics, classes and service businesses we build pages around those real search habits, with clear pricing, WhatsApp contact and Google Maps details so nearby customers can call or visit without friction.",
+  thane: "Thane customers compare options across Ghodbunder Road, Vartak Nagar, Majiwada and Manpada before they enquire, so a generic city page is not enough. We structure Thane pages around service areas, response times and proof of work, helping businesses in housing societies, malls and commercial hubs turn local searches into calls and bookings.",
+  "navi-mumbai": "Navi Mumbai is a planned city of distinct nodes, and customers in Vashi, Nerul, Kharghar, Airoli and Belapur search node by node. We write Navi Mumbai pages that name those nodes, reflect the corporate and retail mix around Palm Beach Road and the station complexes, and make enquiry routes obvious for both residents and office clients.",
+  mumbai: "Mumbai is many markets in one city, from Andheri and Bandra to Dadar, Borivali and Powai, and competition for every search is intense. Our Mumbai pages focus on a clear offer, fast loading on mobile data, strong reviews and location signals, so businesses stand out against larger agencies without paying for irrelevant city-wide traffic.",
+};

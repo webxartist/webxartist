@@ -1,7 +1,7 @@
 import LegalPage from "../Components/LegalPage";
 
 export const metadata = {
-  title: "Terms & Conditions | WebXArtist",
+  title: "Terms & Conditions",
   description: "Terms governing use of webxartist.com and WebXArtist website design, development, e-commerce, SEO and digital marketing services.",
   alternates: { canonical: "https://www.webxartist.com/terms" },
 };

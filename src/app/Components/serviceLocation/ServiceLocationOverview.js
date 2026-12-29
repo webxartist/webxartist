@@ -275,7 +275,7 @@ export default function ServiceLocationOverview({ service, location }) {
             </p>
 
             <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-400">
-              Businesses in{" "}
+              Businesses in {" "}
               <strong className="text-white">{locationName}</strong> can use{" "}
               {serviceName.toLowerCase()} to improve their online presence,
               communicate their offerings clearly, reach relevant customers and
@@ -351,7 +351,7 @@ export default function ServiceLocationOverview({ service, location }) {
               <p className="leading-8 text-slate-400">
                 WebXArtist provides {serviceName.toLowerCase()} services for
                 businesses looking to improve their digital presence and connect
-                with their target audience in{" "}
+                with their target audience in {" "}
                 <strong className="text-white">{locationName}</strong>.
               </p>
 
@@ -404,7 +404,7 @@ export default function ServiceLocationOverview({ service, location }) {
             </h3>
 
             <p className="mt-4 max-w-4xl text-lg leading-8 text-slate-300">
-              WebXArtist helps businesses in{" "}
+              WebXArtist helps businesses in {" "}
               <strong className="text-white">{locationName}</strong> plan and
               implement {serviceName.toLowerCase()} solutions based on their
               business goals, target customers and online growth requirements.

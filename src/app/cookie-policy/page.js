@@ -1,7 +1,7 @@
 import LegalPage from "../Components/LegalPage";
 
 export const metadata = {
-  title: "Cookie Policy | WebXArtist",
+  title: "Cookie Policy",
   description: "How webxartist.com uses cookies, Google Analytics, Google Ads and Google Consent Mode, and how to change your cookie choice.",
   alternates: { canonical: "https://www.webxartist.com/cookie-policy" },
 };

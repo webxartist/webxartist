@@ -1,7 +1,7 @@
 import LegalPage from "../Components/LegalPage";
 
 export const metadata = {
-  title: "Refund & Cancellation Policy | WebXArtist",
+  title: "Refund & Cancellation Policy",
   description: "Cancellation and refund terms for WebXArtist website design, development, e-commerce, SEO and digital marketing services.",
   alternates: { canonical: "https://www.webxartist.com/refund-policy" },
 };
