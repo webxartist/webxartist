@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./Components/Navbar";
-import Footer from "./Components/Footer";
+import Footer from "./Components/Footer"; import CookieConsent from "./Components/CookieConsent";
 import Letconnect from "./Components/Letconnect";
 import { Poppins } from "next/font/google";
 import Script from "next/script";
@@ -265,7 +265,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${poppins.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
+      <head><script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var wxaConsent='denied';try{if(window.localStorage.getItem('wxa-cookie-consent')==='accepted'){wxaConsent='granted';}}catch(e){}gtag('consent','default',{ad_storage:wxaConsent,ad_user_data:wxaConsent,ad_personalization:wxaConsent,analytics_storage:wxaConsent,functionality_storage:'granted',personalization_storage:wxaConsent,security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',wxaConsent!=='granted');` }} />
         {/* ----------------------------------------------
             JSON-LD STRUCTURED DATA
         ---------------------------------------------- */}
@@ -313,7 +313,7 @@ export default function RootLayout({ children }) {
         <Instagram />
 
         <Whatsapp />
-        <Footer />
+        <Footer /> <CookieConsent />
       </body>
     </html>
   );
