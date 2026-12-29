@@ -3,11 +3,9 @@ import { cookies } from "next/headers";
 
 export const ADMIN_SESSION_COOKIE = "webxartist_admin_session";
 
-const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET;
 
-if (!SESSION_SECRET) {
-  throw new Error("Please define ADMIN_SESSION_SECRET in .env.local");
-}
+
+
 
 const SESSION_DURATION = 1000 * 60 * 60 * 24 * 7;
 
@@ -20,7 +18,7 @@ export function createAdminSessionToken(adminId) {
   const data = `${adminId}.${timestamp}`;
 
   const signature = crypto
-    .createHmac("sha256", SESSION_SECRET)
+    .createHmac("sha256", getSessionSecret())
     .update(data)
     .digest("hex");
 
@@ -83,7 +81,7 @@ export function verifyAdminSessionToken(token) {
   const data = `${adminId}.${timestamp}`;
 
   const expectedSignature = crypto
-    .createHmac("sha256", SESSION_SECRET)
+    .createHmac("sha256", getSessionSecret())
     .update(data)
     .digest("hex");
 
